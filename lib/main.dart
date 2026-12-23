@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:url_launcher/url_launcher.dart'; // ใช้เปิดลิงก์ YouTube
+import 'gps_card.dart';
 
 void main() {
   runApp(const MyApp());
@@ -41,6 +42,7 @@ class CookingVideoPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('วิดีโอการทำอาหาร')),
+      bottomNavigationBar: const GpsCard(), // กล่องพิกัด GPS
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Center(
@@ -197,6 +199,8 @@ class _VideoCardState extends State<VideoCard> {
           widget.title,
           style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
+        const SizedBox(height: 10),
+        Text('📍 พิกัดร้าน: ${shops[widget.title]}'), // พิกัดของแต่ละเมนู
         const SizedBox(height: 10),
 
         // แสดงวิดีโอ (จำกัดความกว้างสูงสุด 400)
